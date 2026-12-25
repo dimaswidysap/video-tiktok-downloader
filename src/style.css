@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root { --bg:#f4f5f3; --card:#fff; --ink:#141517; --mut:#55585e; --line:#dcdedb; --err:#b3261e; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#151619; --card:#202226; --ink:#f1f2ef; --mut:#b4b7bd; --line:#383b41; --err:#ffb4ab; }
+}
+@theme inline {
+  --font-sans: Onest, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-err: var(--err);
+}
+@layer base {
+  body { @apply overflow-x-hidden bg-bg font-sans text-ink; }
+  button, summary { @apply cursor-pointer; }
+  :focus-visible { outline: 3px solid #2f6bff; outline-offset: 2px; }
+}
+@utility btn {
+  @apply min-h-11 rounded-full border border-ink px-5 font-medium disabled:cursor-wait disabled:opacity-60;
+}
